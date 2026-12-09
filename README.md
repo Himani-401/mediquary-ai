@@ -67,6 +67,12 @@ The image installs Tesseract OCR and Poppler.
 
 The first cold start may take longer while the embedding model downloads. Storage is ephemeral: document indexes disappear when the Space restarts.
 
+## Render free deployment
+
+Render offers a free web-service tier. Connect the GitHub repository, choose Docker,
+and deploy using `render.yaml`. Set `GROQ_API_KEY` as a Render environment secret.
+Free services may spin down after inactivity and have ephemeral storage.
+
 ## Evaluation
 
 The repository includes a synthetic retrieval dataset scaffold and commands for Retrieval Recall@K, MRR, answer relevance, context grounding, and citation correctness. Production metrics must be measured against real synthetic document sets and reported honestly; no performance claim is made.
