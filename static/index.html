@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediQuery AI</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">M</span><div><strong>MediQuery</strong><small>AI Assistant</small></div></div>
+    <button class="primary" id="uploadOpen">+ Upload PDF</button>
+    <div class="sidebar-heading">Documents <button id="clearSession" title="Clear session">Clear</button></div>
+    <div id="documents" class="documents"></div>
+  </aside>
+  <main>
+    <header><div><h1>Medical Document Assistant</h1><p>Ask questions grounded in your uploaded reports</p></div><span class="status"><i></i> Ready</span></header>
+    <section id="chat" class="chat">
+      <div class="welcome">
+        <div class="welcome-icon">M</div>
+        <h2>How can I help you understand this report?</h2>
+        <p>Upload a PDF, then ask a question or request a summary.</p>
+        <div class="suggestions">
+          <button>Summarize this medical report</button>
+          <button>What are the important findings?</button>
+          <button>Which values are outside the reference ranges?</button>
+        </div>
+      </div>
+    </section>
+    <div class="composer-wrap">
+      <div id="notice" class="notice"></div>
+      <form id="chatForm" class="composer">
+        <input id="question" aria-label="Question" placeholder="Ask a question about your documents..." autocomplete="off">
+        <button id="send" type="submit" aria-label="Send">➤</button>
+      </form>
+      <small class="disclaimer">MediQuery AI is an educational document-understanding tool. It does not provide medical diagnosis, treatment recommendations, or a substitute for professional medical advice.</small>
+    </div>
+  </main>
+  <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+  <div id="dropOverlay" class="drop-overlay">Drop PDF here</div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
